@@ -1,11 +1,12 @@
 {
   "name": "firebase-cli-plus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A powerful CLI tool for Firebase authentication token management and user operations",
   "main": "lib/firebase-token-retriever.js",
   "bin": {
     "firebase-cli-plus": "./bin/cli.js",
-    "fcli": "./bin/cli.js"
+    "firebase-plus": "./bin/cli.js",
+    "firebase-p": "./bin/cli.js"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",

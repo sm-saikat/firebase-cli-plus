@@ -28,7 +28,8 @@ function printHelp() {
     printBanner();
     console.log(`${colors.bright}Usage:${colors.reset}`);
     console.log('  firebase-cli-plus <command> [options]');
-    console.log('  fcli <command> [options]');
+    console.log('  firebase-plus <command> [options]');
+    console.log('  firebase-p <command> [options]');
     console.log('');
     console.log(`${colors.bright}Commands:${colors.reset}`);
     console.log(`  ${colors.green}token <uid>${colors.reset}                    Generate custom token for user`);
@@ -47,7 +48,8 @@ function printHelp() {
     console.log(`  ${colors.yellow}firebase-cli-plus email test@example.com${colors.reset}`);
     console.log(`  ${colors.yellow}firebase-cli-plus create test@example.com mypassword${colors.reset}`);
     console.log(`  ${colors.yellow}firebase-cli-plus list 20${colors.reset}`);
-    console.log(`  ${colors.yellow}fcli token user123${colors.reset}                      ${colors.cyan}# Short alias${colors.reset}`);
+    console.log(`  ${colors.yellow}firebase-plus token user123${colors.reset}             ${colors.cyan}# Medium alias${colors.reset}`);
+    console.log(`  ${colors.yellow}firebase-p token user123${colors.reset}                ${colors.cyan}# Short alias${colors.reset}`);
     console.log('');
     console.log(`${colors.bright}Setup:${colors.reset}`);
     console.log('  1. Place your Firebase service account key as:');

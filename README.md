@@ -12,9 +12,10 @@ npm install -g firebase-cli-plus
 
 ## ⚡ Quick Start
 
-After installation, you can use either command:
+After installation, you can use any of these commands:
 - `firebase-cli-plus` (full name)
-- `fcli` (short alias)
+- `firebase-plus` (medium alias)
+- `firebase-p` (short alias)
 
 ```bash
 # Generate an ID token for API requests
