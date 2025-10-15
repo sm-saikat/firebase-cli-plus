@@ -1,26 +1,50 @@
 {
-  "name": "firebase-token-retriever",
+  "name": "firebase-cli-plus",
   "version": "1.0.0",
-  "description": "Node.js script to retrieve Firebase auth tokens for specific users",
-  "main": "index.js",
+  "description": "A powerful CLI tool for Firebase authentication token management and user operations",
+  "main": "lib/firebase-token-retriever.js",
+  "bin": {
+    "firebase-cli-plus": "./bin/cli.js",
+    "fcli": "./bin/cli.js"
+  },
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "token": "node index.js idtoken",
-    "custom-token": "node index.js token",
-    "user": "node index.js user",
-    "email": "node index.js email",
-    "verify": "node index.js verify",
-    "create": "node index.js create"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepublishOnly": "npm run build",
+    "build": "echo \"No build step required\""
   },
   "keywords": [
     "firebase",
     "auth",
     "token",
-    "api"
+    "api",
+    "cli",
+    "authentication",
+    "admin-sdk",
+    "firebase-admin",
+    "custom-token",
+    "id-token"
   ],
-  "author": "",
+  "author": "sm-saikat",
   "license": "MIT",
+  "preferGlobal": true,
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sm-saikat/firebase-cli-plus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sm-saikat/firebase-cli-plus/issues"
+  },
+  "homepage": "https://github.com/sm-saikat/firebase-cli-plus#readme",
   "dependencies": {
     "firebase-admin": "^12.0.0",
     "dotenv": "^16.3.1",
