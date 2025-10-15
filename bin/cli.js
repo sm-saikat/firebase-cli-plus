@@ -354,8 +354,11 @@ async function generateIdToken(retriever, uid) {
     console.log(`${colors.blue}Generating ID token for user: ${uid}${colors.reset}`);
     try {
         const idToken = await retriever.generateIdToken(uid);
+        // Clean the token to remove any whitespace/newlines that could cause Postman issues
+        const cleanToken = idToken.trim().replace(/\s+/g, '');
+        
         console.log(`\n${colors.bright}=== ID TOKEN ===${colors.reset}`);
-        console.log(idToken);
+        console.log(cleanToken);
         console.log(`\n${colors.green}✓ Use this token in Authorization: Bearer <token> headers.${colors.reset}`);
     } catch (error) {
         console.log(`${colors.red}❌ Error generating ID token: ${error.message}${colors.reset}`);
