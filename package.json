@@ -1,0 +1,32 @@
+{
+  "name": "firebase-token-retriever",
+  "version": "1.0.0",
+  "description": "Node.js script to retrieve Firebase auth tokens for specific users",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "token": "node index.js idtoken",
+    "custom-token": "node index.js token",
+    "user": "node index.js user",
+    "email": "node index.js email",
+    "verify": "node index.js verify",
+    "create": "node index.js create"
+  },
+  "keywords": [
+    "firebase",
+    "auth",
+    "token",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "dotenv": "^16.3.1",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
