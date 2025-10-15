@@ -1,284 +1,252 @@
 # Firebase CLI Plus
 
-A powerful command-line interface for Firebase authentication token management and user operations. This tool provides an easy way to generate tokens, manage users, and perform Firebase authentication operations directly from your terminal.
+A powerful command-line interface for Firebase authentication with **interactive setup wizards** and **global configuration management**. No more project-by-project configuration files!
 
-## 🚀 Installation
+## ✨ New Features (v1.2.0)
 
-Install globally via npm to use as a CLI tool:
+- 🧙‍♂️ **Interactive Setup Wizards**: Guided project configuration 
+- 🌍 **Global Configuration**: Cross-platform config storage with `configstore`
+- 🎯 **Colon-Style Commands**: Modern CLI syntax (`auth:setup`, `user:find`)
+- 🔄 **Multi-Project Support**: Switch between Firebase projects seamlessly
+- 📦 **Zero Project Dependencies**: No more local config files needed
+
+## Features
+
+- 🔥 **Firebase Admin SDK Integration**: Direct Firebase Authentication management
+- 🎯 **Custom Token Generation**: Generate custom authentication tokens for any user
+- 🔐 **ID Token Generation**: Create ID tokens for API requests and testing
+- 🔄 **Token Refresh**: Refresh expired ID tokens using refresh tokens
+- 👤 **User Management**: Find, create, list, and delete Firebase users
+- 🔍 **Smart User Lookup**: Automatically detect UID vs email input
+- ✅ **Token Verification**: Verify and decode ID tokens
+- 🎨 **Colored Output**: Enhanced CLI experience with colored output
+- 📦 **Global CLI**: Install once, use anywhere
+
+## Installation
+
+Install globally via npm:
 
 ```bash
 npm install -g firebase-cli-plus
 ```
 
-## ⚡ Quick Start
+## 🚀 Quick Start
 
-After installation, you can use any of these commands:
+### 1. Interactive Setup (First Time)
+
+Run the interactive setup wizard:
+
+```bash
+firebase-p auth:setup
+```
+
+The wizard will guide you through:
+- ✅ Project name (e.g., "production", "staging")
+- ✅ Service account key file path
+- ✅ Firebase Web API key (optional)
+- ✅ Database URL (auto-generated if empty)
+- ✅ Configuration confirmation
+
+### 2. Start Using Commands
+
+```bash
+# Generate custom token for a user
+firebase-p token:custom user123
+
+# Find user by email or UID  
+firebase-p user:find test@example.com
+
+# List all users
+firebase-p user:list
+
+# Check your configuration
+firebase-p auth:status
+```
+
+## 📋 Available Commands
+
+### 🔐 Authentication
+| Command | Description |
+|---------|-------------|
+| `auth:setup` | **Interactive setup wizard** (first time) |
+| `auth:status` | Show authentication status |
+
+### 📁 Project Management
+| Command | Description |
+|---------|-------------|
+| `project:add` | **Add new project** (interactive) |
+| `project:list` | List all configured projects |
+| `project:switch <name>` | Switch to different project |
+
+### 🎫 Token Management
+| Command | Description |
+|---------|-------------|
+| `token:custom <uid>` | Generate custom token for Firebase Auth sign-in |
+| `token:id <uid>` | Generate ID token for API requests |
+| `token:refresh <token>` | Refresh expired ID token |
+
+### 👤 User Management
+| Command | Description |
+|---------|-------------|
+| `user:find <uid\|email>` | Get user information by UID or email (auto-detect) |
+| `user:list` | List Firebase users |
+
+### 📱 Available Aliases
 - `firebase-cli-plus` (full name)
-- `firebase-plus` (medium alias)
-- `firebase-p` (short alias)
+- `firebase-plus` (shorter)
+- `firebase-p` (shortest) ⭐ **Recommended**
+
+## 💡 Usage Examples
+
+### First-Time Setup
 
 ```bash
-# Generate an ID token for API requests
-firebase-cli-plus idtoken user123
+# Interactive setup wizard
+firebase-p auth:setup
 
-# Generate a custom token for client authentication
-firebase-cli-plus token user123
+🚀 Firebase CLI Plus Setup Wizard
 
-# Get user information
-firebase-cli-plus user user123
-
-# Create a new user
-firebase-cli-plus create test@example.com mypassword123
+? Enter a name for this project: production
+? Path to Firebase service account key JSON file: ./serviceAccount.json
+? Firebase Web API Key (optional): AIza...  
+? Firebase Realtime Database URL (optional): 
+✅ Detected Firebase project: my-project-12345
+✅ Setup completed successfully!
 ```
 
-## 🔧 Setup
+### Multi-Project Workflow
 
-### 1. Firebase Service Account Key
+```bash
+# Add another project
+firebase-p project:add
 
-Download your Firebase service account key:
-1. Go to [Firebase Console](https://console.firebase.google.com/)
+# List all projects  
+firebase-p project:list
+📋 Configured Projects:
+● production → my-project-12345
+○ staging → my-project-staging
+
+# Switch projects
+firebase-p project:switch staging
+✅ Switched to project: staging
+```
+
+### Authentication & Users
+
+```bash
+# Generate custom token
+firebase-p token:custom user_123
+=== CUSTOM TOKEN ===
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# Find user by email (auto-detected)
+firebase-p user:find john@example.com
+
+# Find user by UID (auto-detected)
+firebase-p user:find ABC123xyz789
+
+# List users
+firebase-p user:list
+```
+
+### Status & Configuration
+
+```bash
+# Check configuration status
+firebase-p auth:status
+
+🔥 Firebase CLI Plus Status
+📋 Projects (2 configured):
+● ACTIVE production → my-project-12345
+    Database: https://my-project-12345-default-rtdb.firebaseio.com/
+    API Key: Configured
+○ staging → my-project-staging
+```
+
+## 🔧 Configuration Storage
+
+Configuration is stored globally using `configstore`:
+
+- **Windows**: `%APPDATA%\configstore\firebase-cli-plus.json`  
+- **macOS**: `~/Library/Preferences/firebase-cli-plus.json`
+- **Linux**: `~/.config/configstore/firebase-cli-plus.json`
+
+Service account keys are securely stored in:
+`~/.config/configstore/firebase-cli-plus/credentials/`
+
+## 🆕 Migration from v1.0.x
+
+If you're upgrading from v1.0.x, run the setup wizard to migrate:
+
+```bash
+firebase-p auth:setup
+```
+
+### Legacy Command Support
+
+Old commands still work with compatibility warnings:
+
+```bash
+firebase-p setup    # → Use: firebase-p auth:setup  
+firebase-p list     # → Use: firebase-p user:list
+firebase-p token    # → Use: firebase-p token:custom
+firebase-p find     # → Use: firebase-p user:find
+```
+
+## 🔒 Security Notes
+
+- 🔒 Service account keys provide admin access - keep them secure
+- 🔒 Keys are stored in OS-specific secure locations
+- 🔒 Never commit service account keys to version control
+- 🔒 Custom tokens are signed by your service account
+- 🔒 ID tokens are valid for 1 hour by default
+
+## 📖 Firebase Setup Guide
+
+### Getting Service Account Key
+
+1. Open [Firebase Console](https://console.firebase.google.com)
 2. Select your project
-3. Go to Project Settings → Service Accounts
-4. Click "Generate new private key"
-5. Save the file as `serviceAccountKey.json` in your project directory
+3. Go to **Project Settings** (⚙️ gear icon)
+4. Navigate to **Service Accounts** tab
+5. Click **Generate New Private Key**
+6. Download the JSON file and keep it secure
 
-### 2. Environment Variables
+### Getting Web API Key (Optional)
 
-Create a `.env` file in your project directory:
+1. In Firebase Console → **Project Settings**
+2. Go to **General** tab
+3. Scroll to **Web API Key**  
+4. Copy the key for the setup wizard
 
-```env
-FIREBASE_DATABASE_URL=https://your-project-id-default-rtdb.firebaseio.com/
-FIREBASE_API_KEY=your-firebase-web-api-key
-```
+## 🚀 What's New in v1.2.0
 
-You can find your Firebase API key in:
-Firebase Console → Project Settings → General → Web API Key
-
-## � Commands
-
-### Token Generation
-
-```bash
-# Generate custom token (for Firebase Auth sign-in)
-firebase-cli-plus token <user-id>
-
-# Generate ID token (for API requests)
-firebase-cli-plus idtoken <user-id>
-```
-
-### User Management
-
-```bash
-# Get user information by UID
-firebase-cli-plus user <user-id>
-
-# Find user by email
-firebase-cli-plus email <email-address>
-
-# Create a new user
-firebase-cli-plus create <email> [password]
-
-# List users (max 1-1000, default 10)
-firebase-cli-plus list [max-results]
-
-# Delete a user
-firebase-cli-plus delete <user-id>
-```
-
-### Token Verification
-
-```bash
-# Verify an ID token
-firebase-cli-plus verify <id-token>
-```
-
-### Help & Info
-
-```bash
-# Show help
-firebase-cli-plus --help
-
-# Show version
-firebase-cli-plus --version
-```
-
-## 💻 Usage Examples
-
-### API Testing
-
-Generate an ID token and use it for API requests:
-
-```bash
-# Generate token
-firebase-cli-plus idtoken user123
-
-# Use in API request
-curl -X GET "https://your-api.com/protected" \
-  -H "Authorization: Bearer eyJhbGciOiJSUzI1NiI..." \
-  -H "Content-Type: application/json"
-```
-
-### Client Authentication
-
-Generate a custom token for client-side authentication:
-
-```bash
-firebase-cli-plus token user123
-```
-
-Use in your web/mobile app:
-
-```javascript
-import { signInWithCustomToken } from 'firebase/auth';
-
-const customToken = "eyJhbGciOiJSUzI1NiI..."; // From CLI
-const userCredential = await signInWithCustomToken(auth, customToken);
-const user = userCredential.user;
-```
-
-### User Management
-
-```bash
-# Create a test user
-firebase-cli-plus create test@example.com testpassword123
-
-# Find the user
-firebase-cli-plus email test@example.com
-
-# Generate token for the user
-firebase-cli-plus idtoken <returned-uid>
-
-# Clean up
-firebase-cli-plus delete <user-uid>
-```
-
-## 📦 Programmatic Usage
-
-You can also use this package in your Node.js applications:
-
-```javascript
-const FirebaseTokenRetriever = require('firebase-cli-plus');
-
-async function example() {
-    const tokenRetriever = new FirebaseTokenRetriever();
-    
-    // Generate tokens
-    const idToken = await tokenRetriever.generateIdToken('user123');
-    const customToken = await tokenRetriever.generateCustomToken('user123');
-    
-    // User operations
-    const userInfo = await tokenRetriever.getUserInfo('user123');
-    const userByEmail = await tokenRetriever.getUserByEmail('test@example.com');
-    
-    // Create user
-    const newUser = await tokenRetriever.createUser({
-        email: 'new@example.com',
-        password: 'password123',
-        emailVerified: false,
-        disabled: false
-    });
-}
-```
-
-## 🔐 Security Notes
-
-⚠️ **Important Security Considerations:**
-
-- **Never commit service account keys** to version control
-- **Store credentials securely** - use environment variables or secure secret management
-- **Limit service account permissions** to only what's needed
-- **Tokens expire after 1 hour** - implement proper refresh logic in production
-- **Use HTTPS only** when transmitting tokens
-- **Validate tokens server-side** in your API endpoints
-
-## 🛠️ Server-side Token Verification
-
-Example middleware for Express.js:
-
-```javascript
-const admin = require('firebase-admin');
-
-async function verifyFirebaseToken(req, res, next) {
-    try {
-        const authHeader = req.headers.authorization;
-        if (!authHeader?.startsWith('Bearer ')) {
-            return res.status(401).json({ error: 'Missing or invalid Authorization header' });
-        }
-        
-        const idToken = authHeader.split(' ')[1];
-        const decodedToken = await admin.auth().verifyIdToken(idToken);
-        
-        req.user = {
-            uid: decodedToken.uid,
-            email: decodedToken.email,
-            emailVerified: decodedToken.email_verified
-        };
-        
-        next();
-    } catch (error) {
-        console.error('Token verification failed:', error);
-        res.status(401).json({ error: 'Invalid or expired token' });
-    }
-}
-
-// Use the middleware
-app.get('/protected', verifyFirebaseToken, (req, res) => {
-    res.json({ message: 'Success!', user: req.user });
-});
-```
-
-## 🎯 Token Types
-
-| Token Type | Purpose | Generated By | Used For | Lifetime |
-|------------|---------|--------------|----------|----------|
-| **Custom Token** | Client sign-in | Admin SDK | Firebase Auth `signInWithCustomToken()` | 1 hour |
-| **ID Token** | API authentication | Firebase Auth | API requests with `Authorization: Bearer` | 1 hour (auto-refresh) |
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-**"Service account key not found"**
-```bash
-# Make sure the file exists in your current directory
-ls serviceAccountKey.json
-
-# Or set the path explicitly
-export FIREBASE_SERVICE_ACCOUNT_PATH=/path/to/serviceAccountKey.json
-```
-
-**"FIREBASE_DATABASE_URL is required"**
-```bash
-# Add to your .env file
-echo "FIREBASE_DATABASE_URL=https://your-project-default-rtdb.firebaseio.com/" >> .env
-```
-
-**"FIREBASE_API_KEY is required"**
-```bash
-# Add to your .env file (needed for ID token generation)
-echo "FIREBASE_API_KEY=your-web-api-key" >> .env
-```
-
-**"User not found"**
-- Verify the user exists in Firebase Authentication console
-- Check that the UID or email is correct
-
-**Permission errors**
-- Ensure your service account has the necessary Firebase Auth permissions
-- Check that the service account key is valid and not expired
-
-## 📝 License
-
-MIT License - see [LICENSE](LICENSE) file for details.
+- ✅ **Interactive Setup Wizard**: No more manual config files
+- ✅ **Global Configuration**: Works from any directory
+- ✅ **Multi-Project Support**: Switch between Firebase projects
+- ✅ **Modern CLI Structure**: Colon-style commands (`auth:setup`)
+- ✅ **Cross-Platform Storage**: Uses `configstore` for configuration
+- ✅ **Backward Compatibility**: Legacy commands still work
+- ✅ **Enhanced UX**: Better error messages and colored output
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+1. Fork the repository
+2. Create your feature branch: `git checkout -b feature/my-feature`
+3. Commit changes: `git commit -am 'Add some feature'`
+4. Push to the branch: `git push origin feature/my-feature`
+5. Submit a pull request
 
-## 📧 Support
+## 📄 License
 
-If you encounter any issues or have questions, please [open an issue](https://github.com/sm-saikat/firebase-cli-plus/issues) on GitHub.
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+- 🐛 **Issues**: [GitHub Issues](https://github.com/sm-saikat/firebase-cli-plus/issues)
+- 📖 **Documentation**: [README.md](https://github.com/sm-saikat/firebase-cli-plus)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/sm-saikat/firebase-cli-plus/discussions)
 
 ---
 
-**Made with ❤️ for the Firebase community**
+Made with ❤️ for the Firebase community
