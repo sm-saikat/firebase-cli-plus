@@ -1,7 +1,7 @@
 {
-  "name": "firebase-token-retriever",
+  "name": "firebase-cli-plus",
   "version": "1.0.0",
-  "description": "Node.js script to retrieve Firebase auth tokens for specific users",
+  "description": "Node.js script to retrieve Firebase auth tokens for specific users and more",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
